@@ -1,0 +1,142 @@
+.catalog-page {
+  /* Отступ сверху складывается из высоты шапки (105-110px) + желаемого зазора */
+  padding: 150px 20px 40px 20px; 
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: #333;
+  box-sizing: border-box; /* Чтобы padding не раздувал ширину */
+}
+
+.catalog-page h1 {
+  text-align: center;
+  margin-bottom: 50px;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #1a2a3a;
+}
+
+/* --- Блоки категорий --- */
+.service-type-block {
+  margin-bottom: 80px;
+}
+
+.service-type-title {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  color: #1a2a3a;
+  border-left: 6px solid #0c4b8c;
+  padding-left: 20px;
+  font-weight: 700;
+}
+
+/* --- Сетка товаров --- */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 35px;
+}
+
+/* --- Карточка товара --- */
+.item-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #f0f0f0;
+}
+
+.item-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* --- Контейнер изображения --- */
+.item-image-container {
+  width: 100%;
+  height: 220px; /* Увеличил высоту для лучшего вида */
+  overflow: hidden;
+  background: #f8f9fa;
+  position: relative;
+}
+
+.item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.item-card:hover .item-image {
+  transform: scale(1.1);
+}
+
+/* --- Информация о товаре --- */
+.item-info {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.item-category-tag {
+  align-self: flex-start;
+  background: #eef2f7;
+  color: #0c4b8c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.item-info h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.3rem;
+  color: #2c3e50;
+  line-height: 1.3;
+}
+
+.item-price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0c4b8c;
+  margin-top: auto; /* Прижимает цену и кнопку к низу */
+  margin-bottom: 20px;
+}
+
+/* --- Кнопка корзины --- */
+.btn-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: #0c4b8c;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(12, 75, 140, 0.2);
+}
+
+.btn-cart:hover {
+  background-color: #093567;
+  box-shadow: 0 6px 18px rgba(12, 75, 140, 0.3);
+}
+
+/* --- Состояния загрузки и ошибки --- */
+.loader, .error-message {
+  text-align: center;
+  padding-top: 200px;
+  font-size: 1.5rem;
+  color: #666;
+}

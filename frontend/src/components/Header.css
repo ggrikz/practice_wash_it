@@ -1,0 +1,135 @@
+.header {
+  display: flex;
+  width: 100%;
+  /* Эффект матового стекла (Glassmorphism) */
+  background-color: rgba(158, 179, 199, 0.95); 
+  backdrop-filter: blur(10px);
+  color: #2a2a41;
+  font-family: 'Inter', 'Segoe UI', sans-serif; /* Более современный шрифт */
+  padding: 0 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  height: 100px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Левая колонка с логотипом */
+.header-left {
+  flex: 0 0 auto; /* Логотип занимает столько места, сколько ему нужно */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.header-left .logo {
+  height: 80px; /* Немного уменьшил, чтобы не вылезало за границы */
+  width: auto;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.header-left .logo:hover {
+  transform: rotate(-3deg) scale(1.1);
+}
+
+/* Правая колонка */
+.header-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Верхний ряд: телефон + кнопки */ 
+.header-top { 
+    display: flex; 
+    justify-content: flex-end; /* Выравниваем всё к правому краю */
+    align-items: center; 
+    gap: 30px;
+} 
+
+/* Телефон */ 
+.header-top .phone { 
+    font-weight: 700; 
+    font-size: 18px; 
+    color: #1a2a3a;
+    letter-spacing: 0.5px;
+    position: relative;
+} 
+
+/* Иконка телефона через псевдоэлемент (опционально) */
+.header-top .phone::before {
+
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+/* Блок кнопок */ 
+.header-top .buttons { 
+    display: flex; 
+    gap: 12px; 
+}
+
+.btn-header {
+  background-color: #0c4b8c; /* Насыщенный основной цвет */
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 50px; /* Скругленные кнопки выглядят современнее */
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(12, 75, 140, 0.2);
+}
+
+.btn-header:hover {
+  background-color: #093567;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(12, 75, 140, 0.3);
+}
+
+/* Нижний ряд: навигация */
+.header-bottom {
+  display: flex;
+  gap: 30px;
+  justify-content: flex-end; /* Навигация справа под кнопками */
+}
+
+.header-bottom a {
+  text-decoration: none;
+  color: #2a2a41;
+  font-weight: 600;
+  font-size: 15px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Красивое подчеркивание при наведении */
+.header-bottom a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: #0c4b8c;
+  transition: width 0.3s ease;
+}
+
+.header-bottom a:hover {
+  color: #0c4b8c;
+}
+
+.header-bottom a:hover::after {
+  width: 100%;
+}

@@ -1,0 +1,135 @@
+.footer {
+  /* Используем более глубокий, благородный оттенок или оставляем ваш, но с градиентом */
+  background: linear-gradient(to bottom, #9eb3c7 0%, #8ca1b5 100%);
+  color: #2a2a41;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  padding: 60px 20px 30px 20px; /* Увеличили верхний отступ для "воздуха" */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+  margin-top: 80px; /* Отступ от контента страницы */
+  
+  /* Анимация появления */
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer-top {
+  display: grid; /* Используем grid вместо flex для лучшего порядка */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  width: 100%;
+  max-width: 1200px;
+  gap: 40px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid rgba(42, 42, 65, 0.1); /* Тонкая разделительная линия */
+  padding-bottom: 40px;
+}
+
+/* Блок с логотипом */
+.footer-logo-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.footer-logo {
+  height: 70px;
+  width: auto;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.footer-logo-container p {
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/* Блок контактов */
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-contact h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #1a2a3a;
+}
+
+.footer-contact p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.footer-contact p:hover {
+  color: #0c4b8c;
+}
+
+/* Блок ссылок (если захотите добавить) */
+.footer-links h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: inherit;
+  opacity: 0.8;
+  transition: all 0.3s;
+}
+
+.footer-links a:hover {
+  opacity: 1;
+  padding-left: 5px;
+  color: #0c4b8c;
+}
+
+/* Самый низ футера */
+.footer-bottom {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  font-size: 20px;
+  color: inherit;
+  transition: transform 0.3s;
+}
+
+.social-icons a:hover {
+  transform: translateY(-3px);
+}
