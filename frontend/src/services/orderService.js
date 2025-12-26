@@ -20,3 +20,5 @@ export const createUser = (userData) => axios.post(`${API_BASE}/User`, userData)
 // АДРЕСА
 export const getAddresses = () => axios.get(`${API_BASE}/Address`);
 export const createAddress = (addrData) => axios.post(`${API_BASE}/Address`, addrData);
+
+export const getItems = () => axios.get(`${API_BASE}/Item`);
